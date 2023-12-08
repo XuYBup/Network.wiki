@@ -17,8 +17,24 @@
 - 可通过配置静态路由联动bfd echo解决
 
 ###  具体实施
-- 需新增一个重定向下一跳IP地址，通过静态路由+ bfd 指向AR
+- bfd echo配置
 ```
-bfd number bind peer-ip peer-ip interface interface source-ip source-ip one-arm-echo
- discriminator local 标志
+bfd number 1 peer-ip X.X.X.X interface XXX source-ip X.X.X.X one-arm-echo
+ discriminator local 1
+
+bfd number 2 peer-ip X.X.X.X interface XXX source-ip X.X.X.X one-arm-echo
+ discriminator local 2
+```
+- 静态路由配置，需新增一个重定向IP，eg: 1.1.1.1
+```
+ip route-static 1.1.1.1 32 上联接口 下一跳 track bfd-session bfd 1 description X
+ip route-static 1.1.1.1 32 上联接口 下一跳 track bfd-session bfd 2 description X
+```
+- 修改PBR/路由策略
+```
+route-policy X permit node 500
+ apply ip-address next-hop 1.1.1.1
+ 
+traffic behavior X
+ redirect nexthop 1.1.1.1
 ```
