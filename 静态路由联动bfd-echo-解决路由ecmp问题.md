@@ -7,7 +7,7 @@
 
 
 ###  路由介绍
-- ASW--CSW通过EBGP三层对接，CSW学到到的BGP路由做PBR/路由策略重定向下一跳到AR
+- ASW--CSW通过EBGP三层对接，CSW学到的BGP路由做PBR/路由策略重定向下一跳到AR
 - CSW--AR静态路由三层对接
 
 ###  问题
