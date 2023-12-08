@@ -4,7 +4,7 @@
 ![image](https://github.com/XuYBup/Network/assets/111575435/b32ccf57-c67e-45b2-8bcb-316d59034d7c)
 - 路由介绍：ASW--CSW通过EBGP三层对接，CSW从ASW学到的BGP路由做PBR/路由策略重定向下一跳到AR； CSW--AR静态路由三层对接
 
-###  问题
+###  问题原因
 - PBR/路由策略不能直接定向两个下一跳地址；扩容后需重定向的路由不会ECMP，只跑原有线路
 
 ###  解决办法
